@@ -435,7 +435,7 @@ const Projects = () => {
           </h2>
 
           <p className="mt-2 font-mono text-xs text-base-content/65 sm:text-sm">
-            // full-stack builds, ML experiments, and shipped tools · click any card to open
+            // things I've designed, built, and shipped
           </p>
 
           <div

@@ -9,7 +9,7 @@ export const developerInfo = {
   location: "Chattogram, Bangladesh",
 
   // [Hero]
-  avatar: "/assets/messi.jpg",
+  avatar: "/assets/me/1me.jpeg",
   roles: [
     "Full-Stack Web Developer",
     "MERN Stack Engineer",
@@ -29,12 +29,12 @@ export const developerInfo = {
   whatsappMessage:
     "Hi! I visited your portfolio and would like to discuss a web project.",
   availability: "Always Ready",
-  contactImage: "/assets/messi.jpg",
-  contactBackImage: "/assets/me.jpg",
+  contactImage: "/assets/me/3me.jpeg",
+  contactBackImage: "/assets/me/4me.jpeg",
   resumeUrl: "/assets/cv.pdf",
 
   // [AboutMe]
-  aboutImage: "/assets/me.jpg",
+  aboutImage: "/assets/me/2me.jpeg",
   aboutBadge: "ABOUT ME",
   aboutCtaLabel: "Work With Me",
   aboutSecondaryCtaLabel: "Download CV",

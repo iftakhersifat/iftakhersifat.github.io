@@ -240,10 +240,18 @@ const CareerDetailModal = ({ item, onClose }) => {
 
 const Career = () => {
   const openerRef = useRef(null);
+  const timelineRef = useRef(null);
+  const lastScrollYRef = useRef(
+    typeof window !== "undefined" ? window.scrollY : 0
+  );
+  const scrollDirRef = useRef("down");
+  const wasIntersectingRef = useRef(false);
+  const timersRef = useRef([]);
+  const runIdRef = useRef(0);
 
   const educationItems = useMemo(
     () =>
-      careerTimeline.filter((item) =>
+      (Array.isArray(careerTimeline) ? careerTimeline : []).filter((item) =>
         ["education", "study", "academic"].includes(
           (item?.type || "").toLowerCase()
         )
@@ -253,8 +261,8 @@ const Career = () => {
 
   const careerItems = useMemo(
     () =>
-      careerTimeline.filter((item) =>
-        ["job", "career", "work", "experience"].includes(
+      (Array.isArray(careerTimeline) ? careerTimeline : []).filter((item) =>
+        ["job", "career", "work", "experience", "internship"].includes(
           (item?.type || "").toLowerCase()
         )
       ),
@@ -265,9 +273,132 @@ const Career = () => {
     educationItems.length > 0 ? "education" : "career"
   );
   const [selectedItem, setSelectedItem] = useState(null);
+  const [shownIndices, setShownIndices] = useState([]);
+  const [lineDir, setLineDir] = useState("down");
+  const [lineVisible, setLineVisible] = useState(false);
 
   const isEducationTab = activeTab === "education";
   const currentItems = isEducationTab ? educationItems : careerItems;
+  const itemCount = currentItems.length;
+
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  const runSequentialReveal = (direction, count) => {
+    clearTimers();
+    const runId = ++runIdRef.current;
+
+    if (count <= 0) {
+      setShownIndices([]);
+      setLineVisible(false);
+      return;
+    }
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      setShownIndices(Array.from({ length: count }, (_, i) => i));
+      setLineVisible(true);
+      return;
+    }
+
+    setLineDir(direction);
+    setLineVisible(false);
+    setShownIndices([]);
+
+    const lineTimer = setTimeout(() => {
+      if (runIdRef.current !== runId) return;
+      setLineVisible(true);
+    }, 50);
+    timersRef.current.push(lineTimer);
+
+    const order =
+      direction === "up"
+        ? Array.from({ length: count }, (_, i) => count - 1 - i)
+        : Array.from({ length: count }, (_, i) => i);
+
+    const stepDelay = 240;
+    const initialDelay = 160;
+
+    order.forEach((itemIdx, step) => {
+      const t = setTimeout(() => {
+        if (runIdRef.current !== runId) return;
+        setShownIndices((prev) =>
+          prev.includes(itemIdx) ? prev : [...prev, itemIdx]
+        );
+      }, initialDelay + step * stepDelay);
+      timersRef.current.push(t);
+    });
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY > lastScrollYRef.current + 3) {
+        scrollDirRef.current = "down";
+      } else if (currentY < lastScrollYRef.current - 3) {
+        scrollDirRef.current = "up";
+      }
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const target = timelineRef.current;
+    if (!target) return undefined;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setShownIndices(Array.from({ length: itemCount }, (_, i) => i));
+      setLineVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+
+        if (entry.isIntersecting && !wasIntersectingRef.current) {
+          wasIntersectingRef.current = true;
+          runSequentialReveal(scrollDirRef.current, itemCount);
+        } else if (!entry.isIntersecting) {
+          wasIntersectingRef.current = false;
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(target);
+    return () => {
+      observer.disconnect();
+    };
+  }, [itemCount]);
+
+  useEffect(() => {
+    return () => {
+      clearTimers();
+    };
+  }, []);
+
+  const handleTabChange = (tab) => {
+    if (tab === activeTab) return;
+    clearTimers();
+    runIdRef.current += 1;
+
+    const nextCount =
+      tab === "education" ? educationItems.length : careerItems.length;
+
+    setActiveTab(tab);
+    setLineVisible(true);
+    setShownIndices(Array.from({ length: nextCount }, (_, i) => i));
+  };
 
   const handleOpenModal = (item, triggerEl) => {
     openerRef.current = triggerEl;
@@ -300,7 +431,7 @@ const Career = () => {
         </h2>
 
         <p className="mt-2 font-mono text-xs text-base-content/65 sm:text-sm">
-          // click any entry to inspect overview and details
+          // my academic path and professional journey
         </p>
 
         {/* Segmented Tabs */}
@@ -313,7 +444,7 @@ const Career = () => {
             type="button"
             role="tab"
             aria-selected={isEducationTab}
-            onClick={() => setActiveTab("education")}
+            onClick={() => handleTabChange("education")}
             className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-extrabold uppercase tracking-wider transition-all sm:rounded-full sm:px-5 ${
               isEducationTab
                 ? "bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-md shadow-emerald-500/25"
@@ -328,7 +459,7 @@ const Career = () => {
             type="button"
             role="tab"
             aria-selected={!isEducationTab}
-            onClick={() => setActiveTab("career")}
+            onClick={() => handleTabChange("career")}
             className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-extrabold uppercase tracking-wider transition-all sm:rounded-full sm:px-5 ${
               !isEducationTab
                 ? "bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-md shadow-emerald-500/25"
@@ -342,24 +473,32 @@ const Career = () => {
       </div>
 
       {/* Timeline */}
-      <div key={activeTab} className="relative mt-9 space-y-5 pl-6 sm:pl-9">
+      <div ref={timelineRef} className="relative mt-9 space-y-5 pl-6 sm:pl-9">
         {currentItems.length > 0 ? (
           <>
             <div
               aria-hidden="true"
-              className="career-line-grow pointer-events-none absolute bottom-6 left-[7px] top-6 w-[2px] rounded-full bg-gradient-to-b from-emerald-500 via-cyan-500/60 to-transparent sm:left-[11px]"
+              className={`pointer-events-none absolute bottom-6 left-[7px] top-6 w-[2px] rounded-full bg-gradient-to-b from-emerald-500 via-cyan-500/60 to-transparent transition-all duration-700 ease-out sm:left-[11px] ${
+                lineDir === "up" ? "origin-bottom" : "origin-top"
+              } ${lineVisible ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0"}`}
             />
 
             {currentItems.map((item, idx) => {
               const isCurrent =
                 typeof item.period === "string" &&
                 item.period.toLowerCase().includes("present");
+              const isShown = shownIndices.includes(idx);
+              const hiddenOffset =
+                lineDir === "up" ? "-translate-y-7" : "translate-y-7";
 
               return (
                 <div
                   key={`${activeTab}-${item.title}-${idx}`}
-                  className="career-item-enter group relative"
-                  style={{ animationDelay: `${idx * 95}ms` }}
+                  className={`group relative transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isShown
+                      ? "translate-x-0 translate-y-0 opacity-100"
+                      : `${hiddenOffset} opacity-0`
+                  }`}
                 >
                   <span
                     aria-hidden="true"
@@ -461,30 +600,6 @@ const Career = () => {
           mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 85%);
         }
 
-        @keyframes careerItemEnter {
-          0% {
-            opacity: 0;
-            transform: translateY(16px) scale(0.99);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-
-        @keyframes careerLineGrow {
-          0% {
-            transform: scaleY(0);
-            transform-origin: top;
-            opacity: 0.3;
-          }
-          100% {
-            transform: scaleY(1);
-            transform-origin: top;
-            opacity: 1;
-          }
-        }
-
         @keyframes careerLogoFloat {
           0%, 100% {
             transform: translateY(0);
@@ -505,14 +620,6 @@ const Career = () => {
           }
         }
 
-        .career-item-enter {
-          animation: careerItemEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .career-line-grow {
-          animation: careerLineGrow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
         .career-logo-float {
           animation: careerLogoFloat 4.4s ease-in-out infinite;
         }
@@ -526,8 +633,6 @@ const Career = () => {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .career-item-enter,
-          .career-line-grow,
           .career-logo-float,
           .career-modal-enter {
             animation: none;
