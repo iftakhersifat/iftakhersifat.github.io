@@ -100,7 +100,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative mx-auto flex w-full max-w-6xl scroll-mt-28 flex-col justify-center overflow-x-clip px-4 pb-8 pt-28 sm:min-h-[82vh] sm:px-6 sm:pt-32 lg:min-h-0 lg:justify-start lg:px-8 lg:pb-12 lg:pt-28"
+      className="relative mx-auto flex w-full max-w-6xl scroll-mt-28 flex-col justify-center overflow-x-clip px-4 pb-8 pt-24 sm:px-6 sm:pt-28 lg:px-8 lg:pb-12 lg:pt-32"
     >
       {/* Subtle Dot Matrix */}
       <div
@@ -147,10 +147,10 @@ const Hero = () => {
             </span>
           </p>
 
-          {/* Single-Line Fluid Role Typewriter */}
-          <h1 className="mt-2.5 flex min-h-[2.75rem] max-w-full items-center justify-center whitespace-nowrap font-mono text-[clamp(0.88rem,3.65vw,1.65rem)] font-black leading-none tracking-tight text-base-content sm:mt-3 sm:min-h-[3.5rem] sm:text-[clamp(1.45rem,3.1vw,2.2rem)] lg:justify-start xl:text-[2.45rem]">
+          {/* Single-Line Role Typewriter */}
+          <h1 className="mt-2.5 flex min-h-[2.75rem] max-w-full items-center justify-center overflow-hidden whitespace-nowrap font-mono text-[clamp(1rem,4.2vw,1.65rem)] font-black leading-tight tracking-tight text-base-content sm:mt-3 sm:min-h-[3.5rem] sm:text-[clamp(1.5rem,3vw,2.2rem)] lg:justify-start xl:text-[2.45rem]">
             <span className="mr-1.5 shrink-0 text-emerald-500">&gt;_</span>
-            <span>{displayed}</span>
+            <span className="truncate">{displayed}</span>
             <span
               aria-hidden="true"
               className="ml-1 inline-block h-[1.05em] w-[2.5px] shrink-0 animate-pulse rounded-full bg-cyan-400 sm:w-[3px]"
