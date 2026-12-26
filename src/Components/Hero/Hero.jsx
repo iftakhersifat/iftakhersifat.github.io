@@ -64,10 +64,7 @@ const Hero = () => {
     ].filter(Boolean);
   }, []);
 
-  const photoSrc = useMemo(
-    () => resolveAssetPath(developerInfo?.avatar),
-    []
-  );
+  const photoSrc = useMemo(() => resolveAssetPath(developerInfo?.avatar), []);
 
   const heroDescription = developerInfo?.shortBio || "";
   const focusText = developerInfo?.focus || developerInfo?.stackSummary || "";
@@ -103,7 +100,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-start overflow-x-clip px-4 pb-12 pt-24 sm:justify-center sm:px-6 sm:pt-28 lg:min-h-0 lg:justify-start lg:px-8 lg:pb-12 lg:pt-28"
+      className="relative mx-auto flex w-full max-w-6xl scroll-mt-28 flex-col justify-center overflow-x-clip px-4 pb-8 pt-28 sm:min-h-[82vh] sm:px-6 sm:pt-32 lg:min-h-0 lg:justify-start lg:px-8 lg:pb-12 lg:pt-28"
     >
       {/* Subtle Dot Matrix */}
       <div
@@ -114,17 +111,17 @@ const Hero = () => {
       {/* Soft Ambient Aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-28 top-14 h-72 w-72 rounded-full bg-gradient-to-br from-emerald-500/14 via-teal-400/8 to-transparent blur-3xl sm:h-80 sm:w-80"
+        className="pointer-events-none absolute -left-28 top-20 h-72 w-72 rounded-full bg-gradient-to-br from-emerald-500/14 via-teal-400/8 to-transparent blur-3xl sm:h-80 sm:w-80"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 bottom-12 h-72 w-72 rounded-full bg-gradient-to-tl from-cyan-500/14 via-emerald-400/8 to-transparent blur-3xl sm:h-80 sm:w-80"
       />
 
-      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left Content */}
         <div className="order-2 min-w-0 text-center lg:order-1 lg:col-span-7 lg:text-left">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-base-content/60 lg:justify-start">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-base-content/65 sm:text-xs lg:justify-start">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>Welcome to my portfolio</span>
             {focusText && (
@@ -137,7 +134,7 @@ const Hero = () => {
             )}
           </div>
 
-          <p className="mt-4 text-lg font-bold tracking-tight text-base-content/90 sm:text-2xl">
+          <p className="mt-3 text-xl font-bold tracking-tight text-base-content/95 sm:mt-4 sm:text-2xl">
             Hi, I&apos;m{" "}
             <span className="relative inline-block">
               <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-500 bg-clip-text font-extrabold text-transparent">
@@ -151,7 +148,7 @@ const Hero = () => {
           </p>
 
           {/* Single-Line Fluid Role Typewriter */}
-          <h1 className="mt-3 flex min-h-[2.85rem] items-center justify-center whitespace-nowrap font-mono font-black leading-none tracking-tight text-base-content sm:min-h-[3.6rem] lg:justify-start [font-size:clamp(1.02rem,4.1vw,1.95rem)] sm:[font-size:clamp(1.65rem,3.6vw,2.35rem)] xl:[font-size:2.6rem]">
+          <h1 className="mt-2.5 flex min-h-[2.75rem] max-w-full items-center justify-center whitespace-nowrap font-mono text-[clamp(0.88rem,3.65vw,1.65rem)] font-black leading-none tracking-tight text-base-content sm:mt-3 sm:min-h-[3.5rem] sm:text-[clamp(1.45rem,3.1vw,2.2rem)] lg:justify-start xl:text-[2.45rem]">
             <span className="mr-1.5 shrink-0 text-emerald-500">&gt;_</span>
             <span>{displayed}</span>
             <span
@@ -161,16 +158,16 @@ const Hero = () => {
           </h1>
 
           {heroDescription && (
-            <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-base-content/75 sm:text-base lg:mx-0">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-base-content/75 sm:mt-3.5 sm:text-base lg:mx-0">
               {heroDescription}
             </p>
           )}
 
           {/* 2 Primary CTA Buttons */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5 lg:justify-start">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6 sm:gap-3.5 lg:justify-start">
             <a
               href="#projects"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 px-6 py-3 font-mono text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-emerald-500/25 ring-1 ring-inset ring-white/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 px-5 py-3 font-mono text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-emerald-500/25 ring-1 ring-inset ring-white/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:px-6"
             >
               <span
                 aria-hidden="true"
@@ -185,7 +182,7 @@ const Hero = () => {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-base-200/80 px-6 py-3 font-mono text-xs font-extrabold uppercase tracking-wider text-base-content/90 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/55 hover:bg-emerald-500/10 hover:text-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="inline-flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-base-200/80 px-5 py-3 font-mono text-xs font-extrabold uppercase tracking-wider text-base-content/90 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/55 hover:bg-emerald-500/10 hover:text-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:px-6"
             >
               <span>Hire Me</span>
             </a>
@@ -193,7 +190,7 @@ const Hero = () => {
 
           {/* Social Links */}
           {socialLinks.length > 0 && (
-            <div className="mt-6 flex items-center justify-center gap-2.5 lg:justify-start">
+            <div className="mt-5 flex items-center justify-center gap-2.5 sm:mt-6 lg:justify-start">
               {socialLinks.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -214,16 +211,16 @@ const Hero = () => {
         </div>
 
         {/* Right Side: Clean Shape-Morphing Portrait */}
-        <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
-          <div className="group relative w-52 sm:w-64 md:w-72 lg:w-[350px]">
+        <div className="order-1 mt-2 flex justify-center sm:mt-0 lg:order-2 lg:col-span-5 lg:justify-end">
+          <div className="group relative w-44 sm:w-64 md:w-72 lg:w-[350px]">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-3 rounded-[44%] bg-gradient-to-tr from-emerald-500/20 via-teal-400/10 to-cyan-500/20 opacity-80 blur-2xl transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
+              className="pointer-events-none absolute -inset-2.5 rounded-[44%] bg-gradient-to-tr from-emerald-500/20 via-teal-400/10 to-cyan-500/20 opacity-80 blur-2xl transition-all duration-500 group-hover:scale-105 group-hover:opacity-100 sm:-inset-3"
             />
 
             <div
               aria-hidden="true"
-              className="hero-orbit-ring pointer-events-none absolute -inset-2 rounded-[42%] border border-dashed border-emerald-500/30 transition-transform duration-700 group-hover:rotate-6"
+              className="hero-orbit-ring pointer-events-none absolute -inset-1.5 rounded-[42%] border border-dashed border-emerald-500/30 transition-transform duration-700 group-hover:rotate-6 sm:-inset-2"
             />
 
             <div className="hero-photo-frame relative aspect-square w-full overflow-hidden border border-emerald-500/35 bg-gradient-to-br from-emerald-500/12 via-base-300/45 to-cyan-500/12 shadow-2xl shadow-emerald-500/15 ring-1 ring-inset ring-white/15 transition-all duration-500 group-hover:border-cyan-400/55">
@@ -259,7 +256,7 @@ const Hero = () => {
       </div>
 
       {/* Premium Scroll Pill Button */}
-      <div className="relative z-10 mt-8 flex justify-center lg:mt-8">
+      <div className="relative z-10 mt-6 flex justify-center sm:mt-8">
         <a
           href="#about"
           aria-label="Scroll to About section"

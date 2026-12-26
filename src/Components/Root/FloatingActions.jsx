@@ -15,7 +15,8 @@ const FloatingActions = () => {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      const progress =
+        docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
 
       setScrollProgress(progress);
       setShowUp(scrollTop > 320);
@@ -30,7 +31,10 @@ const FloatingActions = () => {
       setIsDark(root.getAttribute("data-theme") !== "light");
     };
     const observer = new MutationObserver(syncTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
 
     return () => {
       window.removeEventListener("scroll", updateScroll);
@@ -50,101 +54,115 @@ const FloatingActions = () => {
     }
   };
 
-  const whatsappUrl = `https://wa.me/${developerInfo.whatsappNumber}?text=${encodeURIComponent(
-    developerInfo.whatsappMessage
-  )}`;
+  const cleanPhone = String(developerInfo?.whatsappNumber || "").replace(
+    /[^\d]/g,
+    ""
+  );
+  const whatsappUrl = cleanPhone
+    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+        developerInfo?.whatsappMessage ||
+          "Hi! I visited your portfolio and would like to connect."
+      )}`
+    : "";
 
-  // Circular progress ring metrics for the bottom scroll button
-  const size = 46;
-  const strokeWidth = 2;
+  const size = 48;
+  const strokeWidth = 2.2;
   const radius = (size - strokeWidth * 2) / 2;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - scrollProgress);
+  const progressPercent = Math.round(scrollProgress * 100);
 
   const whatsappStyle = isDark
     ? {
-        background: "linear-gradient(155deg, #2dd4bf 0%, #0d9488 100%)",
-        borderColor: "rgba(153, 246, 228, 0.42)",
-        color: "#042f2e",
+        background:
+          "linear-gradient(145deg, #34d399 0%, #14b8a6 52%, #0891b2 100%)",
+        borderColor: "rgba(167, 243, 208, 0.45)",
+        color: "#032624",
         boxShadow:
-          "0 16px 34px -10px rgba(13, 148, 136, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.42)",
+          "0 18px 36px -10px rgba(16, 185, 129, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
       }
     : {
-        background: "linear-gradient(155deg, #0f766e 0%, #115e59 100%)",
-        borderColor: "rgba(255, 255, 255, 0.58)",
+        background:
+          "linear-gradient(145deg, #059669 0%, #0d9488 55%, #0284c7 100%)",
+        borderColor: "rgba(255, 255, 255, 0.65)",
         color: "#ffffff",
         boxShadow:
-          "0 16px 32px -10px rgba(15, 118, 110, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+          "0 18px 34px -10px rgba(5, 150, 105, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32)",
       };
 
   const scrollSurfaceStyle = isDark
     ? {
-        backgroundColor: "rgba(9, 17, 21, 0.86)",
-        borderColor: "rgba(45, 212, 191, 0.22)",
-        color: "#5eead4",
+        backgroundColor: "rgba(7, 15, 20, 0.88)",
+        borderColor: "rgba(52, 211, 153, 0.24)",
+        color: "#6ee7b7",
         boxShadow:
-          "0 12px 28px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07)",
+          "0 14px 30px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
       }
     : {
-        backgroundColor: "rgba(255, 255, 255, 0.9)",
-        borderColor: "rgba(15, 118, 110, 0.2)",
-        color: "#0f766e",
+        backgroundColor: "rgba(255, 255, 255, 0.92)",
+        borderColor: "rgba(5, 150, 105, 0.24)",
+        color: "#047857",
         boxShadow:
-          "0 12px 26px -10px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92)",
+          "0 14px 28px -12px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+      };
+
+  const tooltipStyle = isDark
+    ? {
+        backgroundColor: "rgba(7, 15, 20, 0.95)",
+        borderColor: "rgba(52, 211, 153, 0.3)",
+        color: "#a7f3d0",
+      }
+    : {
+        backgroundColor: "rgba(255, 255, 255, 0.96)",
+        borderColor: "rgba(5, 150, 105, 0.25)",
+        color: "#047857",
       };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3">
+    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 flex flex-col items-center gap-3">
       {/* WhatsApp Button (Top) */}
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 active:scale-95"
-        style={whatsappStyle}
-      >
-        {/* Soft breathing aura */}
-        <span
-          className="fab-aura pointer-events-none absolute -inset-1 rounded-full"
-          style={{
-            border: isDark
-              ? "1px solid rgba(45, 212, 191, 0.45)"
-              : "1px solid rgba(15, 118, 110, 0.35)",
-          }}
-        />
-
-        {/* Hover tooltip pill */}
-        <span
-          className="pointer-events-none absolute right-14 hidden whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wide opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:block"
-          style={{
-            backgroundColor: isDark
-              ? "rgba(9, 17, 21, 0.92)"
-              : "rgba(255, 255, 255, 0.95)",
-            borderColor: isDark
-              ? "rgba(45, 212, 191, 0.28)"
-              : "rgba(15, 118, 110, 0.24)",
-            color: isDark ? "#99f6e4" : "#0f766e",
-            transform: "translateX(6px)",
-          }}
+      {whatsappUrl && (
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          style={whatsappStyle}
         >
-          WhatsApp
-        </span>
+          <span
+            aria-hidden="true"
+            className="fab-aura pointer-events-none absolute -inset-1 rounded-full"
+            style={{
+              border: isDark
+                ? "1px solid rgba(52, 211, 153, 0.48)"
+                : "1px solid rgba(5, 150, 105, 0.38)",
+            }}
+          />
 
-        <MessageCircle
-          size={21}
-          className="relative stroke-[2.2] transition-transform duration-300 group-hover:scale-110"
-        />
-      </a>
+          <span
+            aria-hidden="true"
+            className="fab-tooltip pointer-events-none absolute right-14 hidden items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wide shadow-lg sm:inline-flex"
+            style={tooltipStyle}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            WhatsApp
+          </span>
+
+          <MessageCircle
+            size={21}
+            className="relative stroke-[2.2] transition-transform duration-300 group-hover:scale-110"
+          />
+        </a>
+      )}
 
       {/* Up / Down Scroll Button with Live Progress Ring (Bottom) */}
       <button
         type="button"
         onClick={handleScrollToggle}
         aria-label={showUp ? "Scroll to top" : "Scroll to bottom"}
-        className="group relative flex h-[46px] w-[46px] items-center justify-center rounded-full transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95"
+        className="group relative flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
       >
-        {/* SVG Scroll Progress Ring */}
         <svg
           width={size}
           height={size}
@@ -158,8 +176,8 @@ const FloatingActions = () => {
             fill="none"
             stroke={
               isDark
-                ? "rgba(45, 212, 191, 0.14)"
-                : "rgba(15, 118, 110, 0.14)"
+                ? "rgba(52, 211, 153, 0.16)"
+                : "rgba(5, 150, 105, 0.16)"
             }
             strokeWidth={strokeWidth}
           />
@@ -168,18 +186,29 @@ const FloatingActions = () => {
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke={isDark ? "#2dd4bf" : "#0f766e"}
+            stroke="url(#fabProgressGrad)"
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
             className="transition-[stroke-dashoffset] duration-150 ease-out"
           />
+          <defs>
+            <linearGradient
+              id="fabProgressGrad"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#34d399" />
+              <stop offset="100%" stopColor="#06b6d4" />
+            </linearGradient>
+          </defs>
         </svg>
 
-        {/* Inner Glass Surface */}
         <span
-          className="flex h-[38px] w-[38px] items-center justify-center rounded-full border backdrop-blur-xl transition-colors duration-200 group-hover:border-teal-400/55"
+          className="flex h-[39px] w-[39px] items-center justify-center rounded-full border backdrop-blur-xl transition-colors duration-200 group-hover:border-cyan-400/60"
           style={scrollSurfaceStyle}
         >
           {showUp ? (
@@ -195,21 +224,13 @@ const FloatingActions = () => {
           )}
         </span>
 
-        {/* Hover tooltip pill */}
         <span
-          className="pointer-events-none absolute right-14 hidden whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wide opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:block"
-          style={{
-            backgroundColor: isDark
-              ? "rgba(9, 17, 21, 0.92)"
-              : "rgba(255, 255, 255, 0.95)",
-            borderColor: isDark
-              ? "rgba(45, 212, 191, 0.28)"
-              : "rgba(15, 118, 110, 0.24)",
-            color: isDark ? "#99f6e4" : "#0f766e",
-            transform: "translateX(6px)",
-          }}
+          aria-hidden="true"
+          className="fab-tooltip pointer-events-none absolute right-14 hidden items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wide shadow-lg sm:inline-flex"
+          style={tooltipStyle}
         >
-          {showUp ? "Top" : "Bottom"}
+          <span>{showUp ? "Top" : "Bottom"}</span>
+          <span className="opacity-65">· {progressPercent}%</span>
         </span>
       </button>
 
@@ -217,20 +238,31 @@ const FloatingActions = () => {
         @keyframes fabAuraPulse {
           0%, 100% {
             transform: scale(0.96);
-            opacity: 0.28;
+            opacity: 0.34;
           }
           50% {
-            transform: scale(1.14);
+            transform: scale(1.16);
             opacity: 0;
           }
         }
         .fab-aura {
           animation: fabAuraPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
         }
+        .fab-tooltip {
+          opacity: 0;
+          transform: translateX(8px);
+          transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .fab-tooltip,
+        .group:focus-visible .fab-tooltip {
+          opacity: 1;
+          transform: translateX(0);
+        }
         @media (prefers-reduced-motion: reduce) {
-          .fab-aura {
+          .fab-aura,
+          .fab-tooltip {
             animation: none;
-            opacity: 0;
+            transition: none;
           }
         }
       `}</style>

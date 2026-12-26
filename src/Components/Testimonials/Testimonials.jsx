@@ -56,7 +56,7 @@ const AuthorMark = ({ item, size = "card" }) => {
 
   const dims =
     size === "modal"
-      ? "h-12 w-12 rounded-2xl"
+      ? "h-11 w-11 rounded-2xl sm:h-12 sm:w-12"
       : "h-10 w-10 rounded-xl sm:h-11 sm:w-11";
 
   if (avatarSrc && !imgFailed) {
@@ -127,11 +127,11 @@ const ProofModal = ({ item, onClose }) => {
       role="dialog"
       aria-modal="true"
       aria-label={`Conversation proof for ${item.name}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-3 backdrop-blur-md sm:p-5"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/75 px-3 pb-5 pt-20 backdrop-blur-md sm:px-5 sm:pb-8 sm:pt-24"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-emerald-500/30 bg-base-200/95 shadow-2xl ring-1 ring-inset ring-white/10 backdrop-blur-2xl"
+        className="relative flex max-h-[calc(100dvh-6.25rem)] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-emerald-500/30 bg-base-200/95 shadow-2xl ring-1 ring-inset ring-white/10 backdrop-blur-2xl sm:max-h-[calc(100dvh-8rem)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -139,14 +139,15 @@ const ProofModal = ({ item, onClose }) => {
           className="h-[2px] w-full shrink-0 bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500"
         />
 
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-base-300/70 px-5 py-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3.5">
+        {/* Always-visible modal header + close action */}
+        <div className="sticky top-0 z-20 flex shrink-0 items-center justify-between gap-3 border-b border-base-300/70 bg-base-200/95 px-4 py-3.5 backdrop-blur-xl sm:px-6 sm:py-4">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
             <AuthorMark item={item} size="modal" />
             <div className="min-w-0">
-              <h3 className="truncate font-mono text-base font-extrabold text-base-content sm:text-lg">
+              <h3 className="truncate font-mono text-sm font-extrabold text-base-content sm:text-lg">
                 {item.name}
               </h3>
-              <p className="truncate font-mono text-xs text-emerald-600 dark:text-emerald-400">
+              <p className="truncate font-mono text-[11px] text-emerald-600 dark:text-emerald-400 sm:text-xs">
                 {item.role}
                 {item.period ? ` · ${item.period}` : ""}
               </p>
@@ -158,14 +159,16 @@ const ProofModal = ({ item, onClose }) => {
             type="button"
             onClick={onClose}
             aria-label="Close proof view"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-base-300/80 bg-base-100/85 text-base-content/75 transition hover:border-emerald-500/50 hover:text-emerald-500"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-base-300/80 bg-base-100/90 px-2.5 font-mono text-xs font-semibold text-base-content/80 transition hover:border-emerald-500/50 hover:text-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:px-3"
           >
-            <X size={18} />
+            <X size={16} />
+            <span className="hidden sm:inline">Close</span>
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-          <blockquote className="rounded-2xl border border-emerald-500/20 bg-base-100/75 p-4 text-sm leading-[1.85] text-base-content/90 sm:p-5">
+        {/* Scrollable body for long quotes & proof screenshots */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
+          <blockquote className="rounded-2xl border border-emerald-500/20 bg-base-100/80 p-4 text-sm leading-[1.85] text-base-content/90 sm:p-5">
             &ldquo;{item.quote}&rdquo;
           </blockquote>
 
@@ -223,7 +226,7 @@ const ProofModal = ({ item, onClose }) => {
             </div>
 
             {resolvedSrc && !isFailed ? (
-              <div className="max-h-[52vh] overflow-auto rounded-2xl border border-base-300/80 bg-base-100/90">
+              <div className="max-h-[46vh] overflow-auto rounded-2xl border border-base-300/80 bg-base-100/90">
                 <img
                   src={resolvedSrc}
                   alt={`${item.name} conversation proof ${activeIdx + 1}`}
@@ -234,7 +237,7 @@ const ProofModal = ({ item, onClose }) => {
                   className={`cursor-zoom-in transition-all duration-300 ${
                     zoomed
                       ? "w-[170%] max-w-none cursor-zoom-out"
-                      : "max-h-[50vh] w-full object-contain"
+                      : "max-h-[44vh] w-full object-contain"
                   }`}
                 />
               </div>

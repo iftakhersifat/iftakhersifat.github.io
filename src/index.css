@@ -9,20 +9,20 @@
 }
 
 :root {
-  --accent: #10b981;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --accent-border: rgba(16, 185, 129, 0.28);
-  --bg-glow-top: rgba(16, 185, 129, 0.13);
-  --bg-glow-side: rgba(20, 184, 166, 0.08);
-  --bg-dot: rgba(16, 185, 129, 0.2);
-  --bg-line: rgba(15, 23, 42, 0.045);
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.14);
+  --accent-border: rgba(5, 150, 105, 0.28);
+  --bg-glow-top: rgba(5, 150, 105, 0.15);
+  --bg-glow-side: rgba(14, 165, 233, 0.12);
+  --bg-dot: rgba(5, 150, 105, 0.24);
+  --bg-line: rgba(15, 23, 42, 0.06);
   --bg-vignette: radial-gradient(
-    ellipse 92% 86% at 50% 40%,
-    transparent 56%,
-    rgba(226, 232, 240, 0.52) 100%
+    ellipse 92% 86% at 50% 38%,
+    transparent 50%,
+    rgba(148, 163, 184, 0.28) 100%
   );
-  --scrollbar-thumb: rgba(16, 185, 129, 0.28);
-  --scrollbar-thumb-hover: rgba(16, 185, 129, 0.55);
+  --scrollbar-thumb: rgba(5, 150, 105, 0.3);
+  --scrollbar-thumb-hover: rgba(5, 150, 105, 0.58);
 }
 
 html[data-theme="dark"],
@@ -32,12 +32,12 @@ html.dark {
   --accent-border: rgba(52, 211, 153, 0.28);
   --bg-glow-top: rgba(16, 185, 129, 0.16);
   --bg-glow-side: rgba(6, 182, 212, 0.1);
-  --bg-dot: rgba(52, 211, 153, 0.2);
-  --bg-line: rgba(148, 163, 184, 0.06);
+  --bg-dot: rgba(52, 211, 153, 0.22);
+  --bg-line: rgba(148, 163, 184, 0.065);
   --bg-vignette: radial-gradient(
     ellipse 90% 85% at 50% 40%,
     transparent 48%,
-    rgba(2, 6, 14, 0.76) 100%
+    rgba(2, 6, 14, 0.72) 100%
   );
   --scrollbar-thumb: rgba(52, 211, 153, 0.32);
   --scrollbar-thumb-hover: rgba(52, 211, 153, 0.62);

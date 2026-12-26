@@ -51,7 +51,7 @@ export const developerInfo = {
   stats: [
     { label: "Projects Built", value: "15+" },
     { label: "Core Technologies", value: "12+" },
-    { label: "ML & Web Focus", value: "Applied" },
+    { label: "Web Experience", value: "2+ Yrs" },
   ],
 };
 

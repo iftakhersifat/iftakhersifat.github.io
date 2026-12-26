@@ -70,7 +70,7 @@ const AboutMe = () => {
   return (
     <section
       id="about"
-      className="relative mx-auto flex w-full max-w-6xl scroll-mt-24 flex-col justify-center overflow-x-clip px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+      className="relative mx-auto flex w-full max-w-6xl scroll-mt-24 flex-col justify-center overflow-x-clip px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
       {/* Editorial Outer Card */}
       <div className="relative z-10 overflow-hidden rounded-[28px] border border-emerald-500/20 bg-base-200/85 p-4 shadow-2xl shadow-black/15 ring-1 ring-inset ring-white/10 backdrop-blur-xl sm:p-7 lg:p-9">
@@ -80,10 +80,10 @@ const AboutMe = () => {
           className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-500/80 to-cyan-500/75"
         />
 
-        <div className="relative grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-10">
+        <div className="relative grid grid-cols-1 items-start gap-6 sm:gap-7 lg:grid-cols-12 lg:gap-10">
           {/* Left: Bounded Portrait Frame + 3-Column Stats Strip */}
           <div className="flex flex-col gap-3.5 lg:col-span-5">
-            <div className="group relative h-[320px] w-full shrink-0 overflow-hidden rounded-[22px] border border-emerald-500/25 bg-base-300/60 p-1 shadow-xl shadow-black/15 sm:h-[400px] lg:h-[430px]">
+            <div className="group relative h-[250px] w-full shrink-0 overflow-hidden rounded-[22px] border border-emerald-500/25 bg-base-300/60 p-1 shadow-xl shadow-black/15 sm:h-[380px] lg:h-[430px]">
               <div className="relative h-full w-full overflow-hidden rounded-[18px]">
                 {aboutImageSrc && !imgFailed ? (
                   <img
@@ -125,28 +125,28 @@ const AboutMe = () => {
 
             {/* Clean 3-Column Stats Strip */}
             {stats?.length > 0 && (
-              <div className="grid grid-cols-3 gap-2.5">
-                {stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="group/stat rounded-2xl border border-emerald-500/20 bg-base-100/80 px-2 py-3 text-center shadow-xs backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-base-100"
-                  >
-                    <p className="font-mono text-lg font-black tracking-tight text-emerald-500 transition-transform duration-300 group-hover/stat:scale-105 sm:text-xl">
-                      {stat.value}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-base-content/65 sm:text-[10px]">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
+  <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+    {stats.map((stat) => (
+      <div
+        key={stat.label}
+        className="group/stat flex min-w-0 flex-col items-center justify-center rounded-2xl border border-emerald-500/20 bg-base-100/80 px-2 py-2.5 text-center shadow-xs backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-base-100 sm:px-2.5 sm:py-3"
+      >
+        <p className="font-mono text-base font-black tracking-tight text-emerald-500 transition-transform duration-300 group-hover/stat:scale-105 sm:text-xl">
+          {stat.value}
+        </p>
+        <p className="mt-1 break-words font-mono text-[8.5px] font-bold uppercase leading-tight tracking-wide text-base-content/65 sm:text-[10px] sm:tracking-wider">
+          {stat.label}
+        </p>
+      </div>
+    ))}
+  </div>
+)}
           </div>
 
           {/* Right: Editorial Bio Column */}
           <div className="flex min-w-0 flex-col justify-center lg:col-span-7 lg:py-2">
             {/* Top Badge + Featured Stat */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               {developerInfo.aboutBadge && (
                 <span className="inline-flex items-center rounded-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 px-3.5 py-1 font-mono text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-sm shadow-emerald-500/25">
                   {developerInfo.aboutBadge}
@@ -168,7 +168,7 @@ const AboutMe = () => {
 
             {/* Body Paragraphs */}
             {developerInfo.aboutParagraphs?.length > 0 && (
-              <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-base-content/75 sm:text-[15px]">
+              <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-base-content/75 sm:mt-4 sm:space-y-3.5 sm:text-[15px]">
                 {developerInfo.aboutParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -177,7 +177,7 @@ const AboutMe = () => {
 
             {/* Accent-Bar Goal Quote */}
             {developerInfo.aboutGoal && (
-              <blockquote className="mt-5 rounded-r-2xl border-l-[3px] border-emerald-500 bg-base-100/55 py-2.5 pl-4 pr-3 font-mono text-xs font-semibold leading-relaxed text-base-content/90 sm:text-sm">
+              <blockquote className="mt-4 rounded-r-2xl border-l-[3px] border-emerald-500 bg-base-100/55 py-2.5 pl-4 pr-3 font-mono text-xs font-semibold leading-relaxed text-base-content/90 sm:mt-5 sm:text-sm">
                 {developerInfo.aboutGoal}
               </blockquote>
             )}
