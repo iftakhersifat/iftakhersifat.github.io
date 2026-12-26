@@ -18,7 +18,7 @@ const Preloader = () => {
       return true;
     }
   });
-  const [progress, setProgress] = useState(6);
+  const [progress, setProgress] = useState(4);
   const [fading, setFading] = useState(false);
   const [pageLoaded, setPageLoaded] = useState(
     typeof document !== "undefined" && document.readyState === "complete"
@@ -39,20 +39,20 @@ const Preloader = () => {
     }
 
     // Safety fallback so slow assets never trap the user
-    const safetyTimer = setTimeout(() => setPageLoaded(true), 2400);
+    const safetyTimer = setTimeout(() => setPageLoaded(true), 3600);
 
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (pageLoaded) {
-          const next = prev + Math.max(8, (100 - prev) * 0.35);
-          return next >= 99.4 ? 100 : Math.round(next);
+          const next = prev + Math.max(5, (100 - prev) * 0.22);
+          return next >= 99.2 ? 100 : Math.round(next);
         }
-        // Hold smoothly around 88% until window load fires
-        if (prev >= 88) return 88;
-        const step = prev < 45 ? 7 : prev < 75 ? 4 : 2;
-        return Math.min(88, prev + step);
+        // Hold smoothly around 92% until window load fires
+        if (prev >= 92) return 92;
+        const step = prev < 40 ? 4 : prev < 75 ? 2 : 1;
+        return Math.min(92, prev + step);
       });
-    }, 90);
+    }, 165);
 
     return () => {
       window.removeEventListener("load", onLoad);
@@ -64,8 +64,8 @@ const Preloader = () => {
   useEffect(() => {
     if (!visible || progress < 100) return undefined;
 
-    const fadeTimer = setTimeout(() => setFading(true), 220);
-    const hideTimer = setTimeout(() => setVisible(false), 620);
+    const fadeTimer = setTimeout(() => setFading(true), 480);
+    const hideTimer = setTimeout(() => setVisible(false), 980);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -85,7 +85,7 @@ const Preloader = () => {
       role="status"
       aria-live="polite"
       aria-label="Loading portfolio"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-base-100 transition-opacity duration-400 ease-out ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-base-100 transition-opacity duration-700 ease-out ${
         fading ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
@@ -146,7 +146,7 @@ const Preloader = () => {
           </div>
           <div className="relative h-1 w-full overflow-visible rounded-full bg-base-300/80 ring-1 ring-inset ring-emerald-500/15">
             <div
-              className="relative h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 transition-[width] duration-150 ease-out"
+              className="relative h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 transition-[width] duration-300 ease-out"
               style={{ width: `${progress}%` }}
             >
               <span

@@ -100,7 +100,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative mx-auto flex w-full max-w-6xl scroll-mt-28 flex-col justify-center overflow-x-clip px-4 pb-8 pt-24 sm:px-6 sm:pt-28 lg:px-8 lg:pb-12 lg:pt-32"
+      className="relative mx-auto flex w-full max-w-6xl scroll-mt-28 flex-col justify-center overflow-x-clip px-4 pb-8 pt-28 sm:min-h-[82vh] sm:px-6 sm:pt-32 md:min-h-0 md:justify-start md:px-8 md:pb-12 md:pt-28"
     >
       {/* Subtle Dot Matrix */}
       <div
@@ -118,10 +118,10 @@ const Hero = () => {
         className="pointer-events-none absolute -right-24 bottom-12 h-72 w-72 rounded-full bg-gradient-to-tl from-cyan-500/14 via-emerald-400/8 to-transparent blur-3xl sm:h-80 sm:w-80"
       />
 
-      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-6 sm:gap-8 md:grid-cols-12 md:gap-10">
         {/* Left Content */}
-        <div className="order-2 min-w-0 text-center lg:order-1 lg:col-span-7 lg:text-left">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-base-content/65 sm:text-xs lg:justify-start">
+        <div className="order-2 min-w-0 text-center md:order-1 md:col-span-7 md:text-left">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-base-content/65 sm:text-xs md:justify-start">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>Welcome to my portfolio</span>
             {focusText && (
@@ -147,10 +147,10 @@ const Hero = () => {
             </span>
           </p>
 
-          {/* Single-Line Role Typewriter */}
-          <h1 className="mt-2.5 flex min-h-[2.75rem] max-w-full items-center justify-center overflow-hidden whitespace-nowrap font-mono text-[clamp(1rem,4.2vw,1.65rem)] font-black leading-tight tracking-tight text-base-content sm:mt-3 sm:min-h-[3.5rem] sm:text-[clamp(1.5rem,3vw,2.2rem)] lg:justify-start xl:text-[2.45rem]">
+          {/* Single-Line Fluid Role Typewriter */}
+          <h1 className="mt-2.5 flex min-h-[2.75rem] max-w-full items-center justify-center whitespace-nowrap font-mono text-[clamp(0.88rem,3.65vw,1.65rem)] font-black leading-none tracking-tight text-base-content sm:mt-3 sm:min-h-[3.5rem] sm:text-[clamp(1.35rem,3vw,2.1rem)] md:justify-start xl:text-[2.45rem]">
             <span className="mr-1.5 shrink-0 text-emerald-500">&gt;_</span>
-            <span className="truncate">{displayed}</span>
+            <span>{displayed}</span>
             <span
               aria-hidden="true"
               className="ml-1 inline-block h-[1.05em] w-[2.5px] shrink-0 animate-pulse rounded-full bg-cyan-400 sm:w-[3px]"
@@ -158,13 +158,13 @@ const Hero = () => {
           </h1>
 
           {heroDescription && (
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-base-content/75 sm:mt-3.5 sm:text-base lg:mx-0">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-base-content/75 sm:mt-3.5 sm:text-base md:mx-0">
               {heroDescription}
             </p>
           )}
 
           {/* 2 Primary CTA Buttons */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6 sm:gap-3.5 lg:justify-start">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6 sm:gap-3.5 md:justify-start">
             <a
               href="#projects"
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 px-5 py-3 font-mono text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-emerald-500/25 ring-1 ring-inset ring-white/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:px-6"
@@ -190,7 +190,7 @@ const Hero = () => {
 
           {/* Social Links */}
           {socialLinks.length > 0 && (
-            <div className="mt-5 flex items-center justify-center gap-2.5 sm:mt-6 lg:justify-start">
+            <div className="mt-5 flex items-center justify-center gap-2.5 sm:mt-6 md:justify-start">
               {socialLinks.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -211,8 +211,8 @@ const Hero = () => {
         </div>
 
         {/* Right Side: Clean Shape-Morphing Portrait */}
-        <div className="order-1 mt-2 flex justify-center sm:mt-0 lg:order-2 lg:col-span-5 lg:justify-end">
-          <div className="group relative w-44 sm:w-64 md:w-72 lg:w-[350px]">
+        <div className="order-1 mt-2 flex justify-center sm:mt-0 md:order-2 md:col-span-5 md:justify-end">
+          <div className="group relative w-44 sm:w-56 md:w-64 lg:w-[350px]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-2.5 rounded-[44%] bg-gradient-to-tr from-emerald-500/20 via-teal-400/10 to-cyan-500/20 opacity-80 blur-2xl transition-all duration-500 group-hover:scale-105 group-hover:opacity-100 sm:-inset-3"
